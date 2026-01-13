@@ -10,10 +10,11 @@ if (!isset($_SESSION['id_dueno'])) {
     exit;
 }
 
-$sql = "SELECT m.nombre, m.sexo, r.nombre AS raza
+$sql = "SELECT m.id_mascota, m.nombre, m.sexo, r.nombre AS raza
         FROM mascota m
         JOIN raza r ON m.id_raza = r.id_raza
         WHERE m.id_dueno = :id_dueno";
+
 
 $stmt = $pdo->prepare($sql);
 $stmt->execute([':id_dueno' => $_SESSION['id_dueno']]);
@@ -27,6 +28,10 @@ $mascotas = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <title>Mis Mascotas</title>
 </head>
 <body>
+    <?php if (isset($_GET['ok']) && $_GET['ok'] === 'medicos_guardados'): ?>
+    <p style="color:green;">Registros médicos guardados correctamente.</p>
+<?php endif; ?>
+
 
 <h2>Mis Mascotas</h2>
 
@@ -49,6 +54,10 @@ $mascotas = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <a href="../reservaciones/crear.php?id_mascota=<?= $m['id_mascota'] ?>">
             Reservar servicio
         </a>
+        <a href="medicos.php?id_mascota=<?= $m['id_mascota'] ?>">
+    Ver registros médicos
+</a>
+
     </td>
 </tr>
 <?php endforeach; ?>
