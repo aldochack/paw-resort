@@ -5,6 +5,7 @@ require_once "../includes/check_hotel.php";
 require_once "../includes/nav.php";
 
 
+
 if (!isset($_SESSION['id_dueno'])) {
     header("Location: ../public/login.php");
     exit;
